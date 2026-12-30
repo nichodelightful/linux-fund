@@ -6,6 +6,8 @@
 
 重要度：⭐⭐⭐ 必須能流暢回答｜⭐⭐ 常見追問｜⭐ 加分題
 
+**背景知識：** [20 Infrastructure as Code](./reference/20-infrastructure-as-code.md)、[21 CI/CD、GitOps 與供應鏈](./reference/21-cicd-gitops-and-supply-chain.md)
+
 ---
 
 ### I1. ⭐⭐ 為什麼要用 IaC？Terraform 和 Ansible 差在哪？

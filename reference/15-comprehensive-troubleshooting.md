@@ -419,6 +419,12 @@ Senior 的差異通常在判斷、風險、協調與系統性預防，不是 com
 | Network/CIDR | 09-12 | policy routing、BGP、VXLAN、conntrack、Kubernetes CNI |
 | Security | 13 | PAM、SSH CA、auditd、hardening baseline、supply chain |
 | Automation | 14 | Python/Go、test framework、Ansible、CI |
+| Container/Kubernetes | 16、18、19 | Operator、CNI internals、eBPF |
+| TLS/Load balancing | 17 | SPIFFE、service mesh、HTTP/3 |
+| IaC/CI/CD | 20、21 | Policy testing、progressive delivery |
+| Cloud | 22 | Multi-region、FinOps |
+| SRE | 23 | Capacity modeling、chaos engineering |
+| DevSecOps | 24 | Detection engineering、forensics |
 
 ## 課程完成標準
 

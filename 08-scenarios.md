@@ -17,6 +17,8 @@
 
 **資訊不足時就問面試官。** 會先釐清問題是優點，不是弱點。
 
+**背景知識：** [15 綜合 Troubleshooting](./reference/15-comprehensive-troubleshooting.md)
+
 ---
 
 ### X1. ⭐⭐⭐ 部署後 API 出現 20% 的 5xx

@@ -203,6 +203,14 @@ ls -l /usr/bin/passwd
 
 它讓一般 user 能透過受控程式執行需要的特權操作。Setuid 程式若有漏洞風險很高；Linux 通常忽略 shell script 的 setuid。
 
+盤點系統上的 setuid 程式，並與已知基線比較：
+
+```bash
+sudo find / -xdev -perm -4000 -type f 2>/dev/null
+```
+
+若程式只需要單一特權，可改用 file capability，例如 `cap_net_bind_service` 只允許綁定特權 port。Capability 與 `no_new_privs` 的原理見[第 16 章](./16-container-internals.md)。
+
 ### setgid
 
 - 用於 executable：effective GID 可變成 file group。

@@ -6,6 +6,8 @@
 
 重要度：⭐⭐⭐ 必須能流暢回答｜⭐⭐ 常見追問｜⭐ 加分題
 
+**背景知識：** [23 可觀測性與 SRE](./reference/23-observability-and-sre.md)
+
 ---
 
 ### O1. ⭐⭐⭐ Metrics、logs、traces 各解決什麼問題？

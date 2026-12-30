@@ -8,6 +8,8 @@
 
 重要度：⭐⭐⭐ 必須能流暢回答｜⭐⭐ 常見追問｜⭐ 加分題
 
+**背景知識：** [24 DevSecOps 實務](./reference/24-devsecops-practice.md)、[21 CI/CD 與供應鏈](./reference/21-cicd-gitops-and-supply-chain.md)、[19 Kubernetes 安全](./reference/19-kubernetes-security-and-operations.md)
+
 ---
 
 ### S1. ⭐⭐⭐ DevSecOps 是什麼？Shift left 是什麼意思？

@@ -96,4 +96,9 @@ SLO 與 error budget（O2）、告警設計（O3）、HA 與 RTO/RPO（C5、C6�
 
 ## 補強基礎
 
-[reference/](./reference/README.md) 保留了原本的 Linux 與網路課程，含 Lab 與測驗，適合在某個基礎概念答不出來時回頭補。
+[reference/](./reference/README.md) 是背景知識教材，每章都有 Lab、測驗與詳解：
+
+- **00–15 基礎篇：** Linux、網路、SSH、Bash 與故障排查。
+- **16–24 進階篇：** Container、TLS、Kubernetes、IaC、CI/CD、雲端、SRE、DevSecOps。
+
+題庫告訴你**怎麼回答**，教材說明**為什麼是這樣**。被追問第二層時，靠的是後者。各題庫對應哪些章節，見[對照表](./reference/README.md#題庫對照)。

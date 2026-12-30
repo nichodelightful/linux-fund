@@ -6,6 +6,8 @@
 
 重要度：⭐⭐⭐ 必須能流暢回答｜⭐⭐ 常見追問｜⭐ 加分題
 
+**背景知識：** [17 HTTP、TLS 與 Load Balancing](./reference/17-http-tls-and-load-balancing.md)
+
 ---
 
 ### N1. ⭐⭐⭐ 在瀏覽器輸入 `https://example.com` 後發生什麼事？

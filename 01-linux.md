@@ -6,6 +6,8 @@
 
 重要度：⭐⭐⭐ 必須能流暢回答｜⭐⭐ 常見追問｜⭐ 加分題
 
+**背景知識：** [16 Container 底層](./reference/16-container-internals.md)
+
 ---
 
 ### L1. ⭐⭐⭐ Load average 很高，但 CPU 很閒，為什麼？

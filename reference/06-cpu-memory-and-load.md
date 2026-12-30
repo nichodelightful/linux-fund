@@ -147,6 +147,7 @@ ps -eo pid,user,vsz,rss,%mem,cmd --sort=-rss | head -n 20
 | available | Kernel 估計不 swap 即可提供給新 workload 的量 |
 | VSZ/VIRT | Virtual address space 大小，不等於實體占用 |
 | RSS/RES | Resident physical pages，可能含 shared pages |
+| PSS | 將 shared pages 依使用者數平均分攤，加總多個 process 時較準確；見 `/proc/PID/smaps_rollup` |
 
 Linux 會使用閒置 RAM 作 page cache。`free` 很少可以是正常狀態，通常優先看 `available`、swap activity、reclaim pressure、OOM 與 application latency。
 
@@ -191,6 +192,8 @@ dmesg -T | grep -Ei 'oom|out of memory|killed process'
 - 是否有 retry storm 或 batch workload 同時啟動？
 
 只把 limit 調高可能延後事故，也可能把壓力轉移到 host。
+
+CPU limit 的行為不同：超過時不會被 kill，而是在該週期內被暫停（throttling），表現為平均 CPU 不高但 tail latency 變差。計算方式與 Lab 見[第 16 章](./16-container-internals.md)。
 
 ## 12. Memory Leak 與正常成長
 

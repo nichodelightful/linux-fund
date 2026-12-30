@@ -39,9 +39,34 @@
 | [13](./13-packages-ssh-and-security.md) | Package、SSH、firewall 與基本 hardening | 3.5 小時 | SSH 設定分析與風險檢查 |
 | [14](./14-bash-scripting-and-automation.md) | Bash scripting、安全自動化與測試 | 4.5 小時 | 撰寫健康檢查工具 |
 | [15](./15-comprehensive-troubleshooting.md) | 綜合故障排除與面試表達 | 4.5 小時 | 8 個事故案例與 final assessment |
-| | **總計** | **約 60 小時** | |
+| | **基礎篇小計** | **約 60 小時** | |
+| [16](./16-container-internals.md) | Namespace、cgroup、image、capability、seccomp | 4 小時 | 重現 OOM 與 CPU throttling |
+| [17](./17-http-tls-and-load-balancing.md) | HTTP、TLS/PKI、proxy、load balancing | 4.5 小時 | 建立 CA 並測試 mTLS |
+| [18](./18-kubernetes-core.md) | Reconciliation、workload、網路、資源 | 6 小時 | 製造並排查四種故障 |
+| [19](./19-kubernetes-security-and-operations.md) | RBAC、NetworkPolicy、Pod Security、升級 | 5 小時 | 間接提權與 default deny |
+| [20](./20-infrastructure-as-code.md) | Terraform、state、變更安全 | 5 小時 | 重現 `count` 位移 |
+| [21](./21-cicd-gitops-and-supply-chain.md) | CI/CD、GitOps、供應鏈安全 | 5.5 小時 | Script injection 與 workflow 審查 |
+| [22](./22-cloud-architecture.md) | VPC、IAM、高可用、災難復原 | 5 小時 | 可用性計算與架構設計 |
+| [23](./23-observability-and-sre.md) | Metrics、SLO、事故管理 | 4.5 小時 | Burn rate 計算與 postmortem |
+| [24](./24-devsecops-practice.md) | 風險、secret、漏洞、偵測、應變 | 5.5 小時 | Threat model 與桌上演練 |
+| | **進階篇小計** | **約 45 小時** | |
 
-實際時間會依既有經驗與選做題增加到 65 小時以上。
+實際時間會依既有經驗與選做題增加。基礎篇（00–15）是原本的課程，進階篇（16–24）補足面試題庫所需的知識。
+
+## 題庫對照
+
+答不出某題時，直接讀對應章節：
+
+| 題庫 | 對應章節 |
+|---|---|
+| [01 Linux](../01-linux.md) | 01–08、14、16 |
+| [02 網路](../02-networking.md) | 09–12、17 |
+| [03 Container 與 Kubernetes](../03-containers-kubernetes.md) | 16、18、19 |
+| [04 IaC 與 CI/CD](../04-iac-cicd.md) | 20、21 |
+| [05 雲端架構](../05-cloud-architecture.md) | 10、22 |
+| [06 SRE](../06-observability-sre.md) | 15、23 |
+| [07 DevSecOps](../07-devsecops.md) | 13、16、19、21、24 |
+| [08 情境題](../08-scenarios.md) | 15，加上題目相關章節 |
 
 ## 建議學習順序
 
@@ -69,7 +94,15 @@
 
 依序完成 13 至 15。最後應能把 Linux、網路、安全與 shell 結合成有證據的故障分析。
 
-## 十週安排範例
+### 第五階段：Container、雲端與 DevSecOps
+
+建議順序是 16 → 17 → 18 → 19 → 20 → 21 → 22 → 23 → 24。
+
+- 第 16 章是第 18 章的前提，不要跳過。
+- 第 20 章不依賴 Kubernetes，可以提早讀。
+- 第 24 章會用到 13、16、19、21，應放在最後。
+
+## 十週安排範例（基礎篇）
 
 每週約 6 小時：
 

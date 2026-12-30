@@ -196,6 +196,17 @@ dig +trace example.com
 
 `getent` 走 NSS，最接近一般 system lookup；`dig` 直接查 DNS。兩者回答的問題不同。
 
+遷移服務 IP 的安全順序：
+
+1. 把 TTL 降低，例如 3600 秒改為 60 秒。
+2. **等待至少一個舊 TTL**（3600 秒），讓舊紀錄從 cache 過期。
+3. 切換 record，舊服務繼續執行。
+4. 確認舊服務已沒有流量再下線，之後把 TTL 調回。
+
+跳過第 2 步，降低 TTL 就沒有作用。部分 client 會長時間保留解析結果或連線，所以要以實際流量判斷，不能只算時間。
+
+**Split-horizon DNS**：同一名稱依查詢來源回傳不同答案，例如內網得到 private IP、外部得到 NXDOMAIN 或 public IP。案例見[第 15 章](./15-comprehensive-troubleshooting.md) Case 5。
+
 ## 11. NAT
 
 NAT 會改寫 packet address/port：
@@ -305,6 +316,8 @@ tracepath example.com
 6. Proxy/application 呼叫 dependency。
 
 所以 HTTP 503 表示已經比 DNS/TCP 走得更遠；`Could not resolve host` 則還沒進 TCP。
+
+TLS handshake、憑證鏈、load balancer 與 SNAT port 計算見[第 17 章](./17-http-tls-and-load-balancing.md)。
 
 ## Lab：追蹤一次 Request
 

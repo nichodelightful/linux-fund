@@ -6,6 +6,8 @@
 
 重要度：⭐⭐⭐ 必須能流暢回答｜⭐⭐ 常見追問｜⭐ 加分題
 
+**背景知識：** [16 Container 底層](./reference/16-container-internals.md)、[18 Kubernetes 核心](./reference/18-kubernetes-core.md)、[19 Kubernetes 安全與維運](./reference/19-kubernetes-security-and-operations.md)
+
 ---
 
 ### K1. ⭐⭐⭐ 怎麼寫一個好的 Dockerfile？

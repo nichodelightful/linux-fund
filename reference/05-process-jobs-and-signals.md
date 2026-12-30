@@ -189,6 +189,17 @@ Soft limit 可由 process 在 hard limit 內調整；hard limit 提高通常需�
 
 「Too many open files」要同時查看 process limit、實際 FD、system-wide limit、是否 leak 與正常 workload，不是只把 limit 調大。
 
+`/etc/security/limits.conf` 由 PAM 在登入時套用，**不影響 systemd service**。Service 要在 unit 中設定：
+
+```ini
+[Service]
+LimitNOFILE=65536
+```
+
+修改後需要 `daemon-reload` 並重啟 service，再用 `/proc/PID/limits` 確認實際值。
+
+Process 在 container 中擔任 PID 1 時，signal 與 zombie 回收的行為不同，見[第 16 章](./16-container-internals.md)。
+
 ## 12. File Descriptor 與 Open File
 
 ```bash
