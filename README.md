@@ -1,158 +1,99 @@
-# Linux 系統與網路完整基礎課程
+# DevOps / DevSecOps Infra 面試題庫
 
-這是一套針對「有一些操作經驗，但底層概念不完整」學習者設計的原創課程。內容從 Linux 架構與常用指令開始，延伸到 CPU、memory、storage、systemd、TCP/IP、網段計算、交換器、VLAN、網路查障、SSH、安全與 Bash 自動化。
+整理 infra 面向常見的面試問題、解答、追問與常見錯誤，並標出最值得優先準備的部分。
 
-課程不以背誦指令為目標。每個 command 都應回答一個具體問題，每個故障判斷都應區分：
+每題的解答預設收合，請先自己回答再展開。
 
-1. 觀察到的事實
-2. 尚未驗證的假設
-3. 用來驗證假設的證據
-4. 修復與風險
-5. 如何避免再次發生
+> 重要度是依「常被問到的程度」與「答不出來的影響」所做的判斷，不是統計數據。請依職缺內容調整。
 
-## 適合程度
+## 題庫地圖
 
-- 知道 Linux 是作業系統，也用過一些 command。
-- 可以登入 Linux，但對權限、process state、load average、CIDR、route 等概念沒有把握。
-- 做過 DevOps 工作，希望重新建立完整基礎並準備面試。
-- 預設環境為 Ubuntu 22.04/24.04 與 bash；其他 distribution 的 command 或檔案位置可能不同。
+| 檔案 | 主題 | 題數 | DevOps | DevSecOps |
+|---|---|---:|:---:|:---:|
+| [01](./01-linux.md) | Linux 與作業系統 | 14 | 高 | 高 |
+| [02](./02-networking.md) | 網路 | 13 | 高 | 高 |
+| [03](./03-containers-kubernetes.md) | Container 與 Kubernetes | 17 | **最高** | 高 |
+| [04](./04-iac-cicd.md) | IaC、CI/CD、GitOps | 12 | **最高** | **最高** |
+| [05](./05-cloud-architecture.md) | 雲端與系統架構 | 10 | 高 | 高 |
+| [06](./06-observability-sre.md) | 可觀測性、SRE、事故處理 | 10 | 高 | 中 |
+| [07](./07-devsecops.md) | DevSecOps | 17 | 中 | **最高** |
+| [08](./08-scenarios.md) | 情境題演練 | 10 | **最高** | **最高** |
 
-## 課程地圖
+- ⭐⭐⭐ 必須能流暢回答
+- ⭐⭐ 常見追問
+- ⭐ 加分題
 
-| 章節 | 主題 | 建議時間 | 核心實作 |
-|---|---|---:|---|
-| [00](./00-lab-environment.md) | Lab 環境、求助方法與安全原則 | 1.5 小時 | 建立 sandbox、收集主機 baseline |
-| [01](./01-linux-architecture-and-boot.md) | Linux 架構、kernel、開機與目錄結構 | 3 小時 | 追蹤 boot、`/proc`、`/sys`、filesystem hierarchy |
-| [02](./02-shell-filesystem-and-commands.md) | Shell、檔案、路徑、stream 與常用指令 | 4 小時 | 建立與整理檔案、pipe、archive |
-| [03](./03-users-groups-and-permissions.md) | 使用者、群組、權限、umask、ACL | 3.5 小時 | 設計共享目錄權限 |
-| [04](./04-text-processing-and-regex.md) | grep、regex、sed、awk 與 log 分析 | 4 小時 | 分析 access log 與產生報表 |
-| [05](./05-process-jobs-and-signals.md) | Process、thread、job、signal | 3.5 小時 | 管理背景服務與 zombie 情境分析 |
-| [06](./06-cpu-memory-and-load.md) | CPU、memory、load、swap 與效能判讀 | 4 小時 | 建立效能診斷流程 |
-| [07](./07-storage-filesystem-and-io.md) | Disk、partition、filesystem、inode、I/O | 4 小時 | 排查容量與 deleted-open file |
-| [08](./08-systemd-logs-and-scheduling.md) | systemd、journal、排程與 log rotation | 3.5 小時 | 建立 user service 與 timer |
-| [09](./09-networking-tcp-ip.md) | TCP/IP、Ethernet、ARP、DNS、DHCP、NAT | 4.5 小時 | 追蹤一次 request 的完整路徑 |
-| [10](./10-subnetting-and-cidr.md) | 二進位、netmask、CIDR、網段計算 | 4 小時 | 徒手完成 subnet 題目 |
-| [11](./11-switching-arp-and-vlan.md) | 交換器、MAC table、broadcast、VLAN、STP | 3.5 小時 | 分析同網段與跨 VLAN 流量 |
-| [12](./12-linux-network-troubleshooting.md) | Linux 網路 command 與分層查障 | 4.5 小時 | DNS、TCP、TLS、HTTP 綜合 Lab |
-| [13](./13-packages-ssh-and-security.md) | Package、SSH、firewall 與基本 hardening | 3.5 小時 | SSH 設定分析與風險檢查 |
-| [14](./14-bash-scripting-and-automation.md) | Bash scripting、安全自動化與測試 | 4.5 小時 | 撰寫健康檢查工具 |
-| [15](./15-comprehensive-troubleshooting.md) | 綜合故障排除與面試表達 | 4.5 小時 | 8 個事故案例與 final assessment |
-| | **總計** | **約 60 小時** | |
+## 哪些知識特別重要
 
-實際時間會依既有經驗與選做題增加到 65 小時以上。
+### 第一優先：答不好很容易被刷掉
 
-## 建議學習順序
+| 知識 | 為什麼重要 | 題目 |
+|---|---|---|
+| **有條理的故障排查** | 幾乎每場都考，直接反映實戰能力 | [L5](./01-linux.md)、[N11](./02-networking.md)、[K5](./03-containers-kubernetes.md)、[08 全部](./08-scenarios.md) |
+| **一次請求的完整路徑** | 一題就能測出 DNS、TCP、TLS、LB 的理解 | [N1、N2、N3、N5](./02-networking.md) |
+| **Container 的本質** | 分辨會用指令與懂原理的人 | [L3、L9](./01-linux.md) |
+| **Kubernetes 的穩定運行** | Probe、資源限制、零停機都是常見事故來源 | [K6、K7、K8](./03-containers-kubernetes.md) |
+| **Terraform state 與危險變更** | 操作錯誤會刪掉正式環境 | [I2、I3、I4](./04-iac-cicd.md) |
+| **身分與最小權限** | 雲端資安的核心 | [C3](./05-cloud-architecture.md)、[K11](./03-containers-kubernetes.md) |
+| **你親手處理過的事故** | 無法臨時編出來，追問兩層就會露餡 | [O6、O7、O8](./06-observability-sre.md) |
 
-### 第一階段：Linux 操作底座
+### DevSecOps 額外的第一優先
 
-依序完成 00 至 04。這一階段不要急著碰複雜效能工具，先做到：
+| 知識 | 為什麼重要 | 題目 |
+|---|---|---|
+| **Secret 管理與外洩處理** | 最常見的情境題，先撤銷還是先刪 commit 立見高下 | [S3、S4](./07-devsecops.md) |
+| **CI/CD 與供應鏈安全** | 近年攻擊的主要目標 | [S5、S6、S7](./07-devsecops.md) |
+| **漏洞的風險排序** | 考判斷力，不是考工具 | [S8](./07-devsecops.md) |
+| **與開發團隊協作** | 決定安全措施能否真正落地 | [S9](./07-devsecops.md) |
+| **入侵應變** | 順序錯了會毀掉證據 | [S13](./07-devsecops.md)、[X5](./08-scenarios.md) |
 
-- 清楚知道 command 的輸入、輸出與 exit status。
-- 能安全處理檔案與權限。
-- 能從文字資料抽出證據，而不是肉眼掃完整份 log。
+### 第二優先：拉開差距
 
-### 第二階段：主機管理與效能
+SLO 與 error budget（O2）、告警設計（O3）、HA 與 RTO/RPO（C5、C6）、部署策略與資料庫相容性（I8）、GitOps（I9）、NetworkPolicy（K10）、threat modeling（S11）。
 
-依序完成 05 至 08。完成後應能區分：
+### 可以晚點再準備
 
-- Process 存在、service 正常、application 可用是三件不同的事。
-- CPU 高、load 高、memory 用量高不必然等於故障。
-- `df`、`du`、inode 與 I/O latency 回答不同問題。
+開機流程（L14）、MTU（N12）、etcd 細節（K16）、交換器與 STP。除非職缺偏向機房、網路或平台底層。
 
-### 第三階段：網路
+## 不同職級看重什麼
 
-依序完成 09 至 12。第 10 章網段計算與第 11 章交換器概念不應跳過，否則只會使用 `ping`、`curl`，但無法理解封包為什麼走那條路。
+| 職級 | 面試官想聽到的 |
+|---|---|
+| Junior | 基礎概念正確、能獨立做基本排查、知道何時求助 |
+| Mid | 做過完整的 pipeline 或叢集、能解釋取捨、處理過事故 |
+| Senior | 先釐清需求、考慮風險與成本、推動跨團隊改善、設計預防機制 |
 
-### 第四階段：維運能力整合
+## 回答技巧
 
-依序完成 13 至 15。最後應能把 Linux、網路、安全與 shell 結合成有證據的故障分析。
+**概念題：** 一句話結論 → 原理 → 實際經驗或例子 → 取捨。先講結論，30 秒內讓對方知道你懂。
 
-## 十週安排範例
+**情境題：** 釐清 → 止血 → 假設 → 驗證 → 修復 → 預防。詳見 [08](./08-scenarios.md)。
 
-每週約 6 小時：
+**經驗題：** 情境 → 你的責任 → 行動 → 量化結果 → 反思。
 
-| 週次 | 內容 | 每週產物 |
-|---:|---|---|
-| 1 | 00、01 | 主機 baseline、Linux 架構圖 |
-| 2 | 02 | 指令筆記、檔案操作 Lab |
-| 3 | 03、04 前半 | 權限設計、regex 練習 |
-| 4 | 04 後半、05 | Log 報表、process 查障紀錄 |
-| 5 | 06 | CPU/memory 診斷表 |
-| 6 | 07、08 | Storage runbook、systemd user service |
-| 7 | 09 | Request 流程圖 |
-| 8 | 10、11 | Subnet 題目、VLAN 流量圖 |
-| 9 | 12、13 | 網路查障紀錄、安全檢查表 |
-| 10 | 14、15 | Bash 工具、final assessment |
+**不會的時候：** 不要硬掰，可以這樣說：
 
-## 每章的正確使用方式
+> 我沒有直接用過，但以我對 X 的理解，它應該是解決 Y 問題。我會先查 Z 來確認。
 
-1. **第一次閱讀：** 不查答案，標記不懂的名詞。
-2. **實際操作：** 自己輸入 command，不要整段無腦貼上。
-3. **預測再執行：** 執行前先寫下預期 output 或 exit status。
-4. **完成測驗：** 用自己的話作答，再展開詳解。
-5. **口頭解釋：** 不看文件，用 5 分鐘說明該章核心概念。
-6. **建立錯題：** 記錄錯誤原因，不只記正確選項。
+### 常見扣分行為
 
-## 掌握程度標準
+- 只背指令，說不出看到什麼結果代表什麼
+- 把重啟當根因
+- 沒問需求就開始畫架構
+- 每個問題都用 Kubernetes 解決
+- 安全問題只列工具名稱，沒談風險與流程
+- 履歷上寫的技術被追問兩層就答不出來
 
-| 等級 | 判斷方式 |
-|---:|---|
-| 0 | 沒看過，無法說明用途 |
-| 1 | 看得懂，但離開講義無法操作 |
-| 2 | 能獨立完成正常操作與基本查障 |
-| 3 | 能預測失敗模式、比較替代方案並教別人 |
+## 準備順序
 
-每章通過條件：
+1. **先自測：** 只做所有 ⭐⭐⭐ 題，標記說不出來的。
+2. **補弱點：** 看解答，基礎不足再讀 [reference](./reference/README.md)。
+3. **準備故事：** 寫下 2–3 個真實事故與 1 個主導改善的案例。
+4. **開口練習：** 計時口述 08 的情境題。
+5. **對照職缺：** 圈出 JD 提到的技術，準備到能承受兩層追問。
 
-- 自我測驗至少答對 80%。
-- Lab 能在不看詳解的情況下完成。
-- 能解釋「為什麼」，不只重述 command。
-- 知道哪些操作有破壞性、需要 sudo 或會影響 production。
+**時間很少時：** 做「第一優先」的題目、08 的前五題，加上自己的事故故事。
 
-## 共用 Lab 規則
+## 補強基礎
 
-大部分練習使用：
-
-```bash
-export COURSE_HOME="/tmp/linux-course-$USER"
-mkdir -p "$COURSE_HOME"
-```
-
-安全規則：
-
-- 執行寫入、刪除、權限、service 或 network command 前先確認目前主機與路徑。
-- 不在 production 主機練習 package、firewall、mount、user management。
-- 不熟悉 `rm -rf`、`chmod -R`、`chown -R`、`find -delete` 時不要執行。
-- 不把 `kill -9`、restart、reboot 當成第一個診斷步驟。
-- Packet capture、log、private key 可能含敏感資料，不上傳公開服務。
-- 雲端 VM 練習完成後記得停止或刪除資源，避免持續計費。
-
-## 學習紀錄模板
-
-每章可建立自己的筆記：
-
-```markdown
-# Chapter XX 學習紀錄
-
-## 我原本不懂的概念
-
-## 三個最重要的觀念
-
-## 我實際執行的 command
-
-## 與預期不同的 output
-
-## 錯題與錯誤原因
-
-## 能連結到工作的案例
-
-## 仍需追問的問題
-```
-
-## Command 不是答案
-
-面試或事故中，避免只回答：「我會下 `top`、`free`、`df`、`ping`。」更完整的說法是：
-
-> 我先確認影響範圍與開始時間，再依症狀建立 CPU saturation、memory pressure 或 dependency timeout 等假設。`vmstat 1` 用來觀察 run queue、CPU breakdown、swap 與 I/O 趨勢；如果 run queue 持續高於可用 CPU 且 user/system time 很高，再找出消耗者並與變更及 workload 對照。
-
-這套課程的所有章節都以這種思考方式編寫。
+[reference/](./reference/README.md) 保留了原本的 Linux 與網路課程，含 Lab 與測驗，適合在某個基礎概念答不出來時回頭補。
